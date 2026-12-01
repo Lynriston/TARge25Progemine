@@ -5,6 +5,8 @@ using TARge25Shop.Data;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using TARge25Shop.RealEstateTest.Macros;
+using Microsoft.Extensions.Hosting;
+using TARge25Shop.RealEstateTest.Mock;
 
 namespace TARge25Shop.RealEstateTest
 {
@@ -22,6 +24,8 @@ namespace TARge25Shop.RealEstateTest
         public virtual void SetupServices(IServiceCollection services)
         {
             services.AddScoped<IRealestateServices, RealestateServices>();
+            services.AddScoped<IFileServices, FileServices>();
+            services.AddScoped<IHostEnvironment, MockIHostEnviornment>();
 
             services.AddDbContext<TARge25ShopContext>(x =>
             {
@@ -42,7 +46,7 @@ namespace TARge25Shop.RealEstateTest
             
             foreach (var macro in macros)
             {
-                services.AddSingleton(macros);
+                services.AddSingleton(macro);
             }
         }
 
