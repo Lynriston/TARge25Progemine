@@ -18,6 +18,7 @@ namespace TARge25Shop.ApplicationServices.Services
             _fileServices = fileServices;
         }
 
+        //lubab null v''rtusega Locationit ja BuildinType, vaja korda teha, et ei lubaks
         public async Task<RealEstate> Create(RealestateDto dto)
         {
             RealEstate realEstate = new();
@@ -25,7 +26,7 @@ namespace TARge25Shop.ApplicationServices.Services
             realEstate.Id = Guid.NewGuid();
             realEstate.Area = dto.Area;
             realEstate.Location = dto.Location;
-            realEstate.RoomNumber = dto.RoomNumber;
+            realEstate.RoomNumber = (int)dto.RoomNumber;
             realEstate.BuildingType = dto.BuildingType;
             realEstate.CreatedAt = DateTime.Now;
             realEstate.ModifiedAt = DateTime.Now;
@@ -48,7 +49,7 @@ namespace TARge25Shop.ApplicationServices.Services
             realEstate.Id = dto.Id;
             realEstate.Area = dto.Area;
             realEstate.Location = dto.Location;
-            realEstate.RoomNumber = dto.RoomNumber;
+            realEstate.RoomNumber = (int)dto.RoomNumber;
             realEstate.BuildingType = dto.BuildingType;
             realEstate.CreatedAt = DateTime.Now;
             realEstate.ModifiedAt = DateTime.Now;

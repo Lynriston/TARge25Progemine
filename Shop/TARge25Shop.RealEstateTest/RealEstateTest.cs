@@ -1,5 +1,10 @@
-﻿using TARge25Shop.Core.Dto;
+﻿using Microsoft.AspNetCore.Components.Web;
+using Microsoft.EntityFrameworkCore;
+using TARge25Shop.Core.Domain;
+using TARge25Shop.Core.Dto;
 using TARge25Shop.Core.ServiceInterface;
+using TARge25Shop.Data;
+using TARge25Shop.Data.Migrations;
 
 namespace TARge25Shop.RealEstateTest
 {
@@ -97,6 +102,94 @@ namespace TARge25Shop.RealEstateTest
             Assert.True(result.Id != Guid.Empty);
         }
 
+        [Fact]
+        public async Task ShouldNot_AddNullRealEstate_WhenDidNotAddData()
+        {
+            //Arrange
+            var first = MockRealEstateDataWithNULLdata();
+            //Act
+
+            //Assert
+            await Assert.ThrowsAsync<DbUpdateException>( () => Svc<IRealestateServices>().Create(first));
+        }
+
+        [Fact]
+        public async Task Should_AddValidRealEstate_WhenDataTypeIsValid()
+        {
+            //Arrange
+            var dto = MockRealEstateData();
+
+            //Act
+            var result = await Svc<IRealestateServices>().Create(dto);
+
+            //Assert
+            Assert.IsType<int>(result.RoomNumber);
+            Assert.IsType<string>(result.Location);
+            Assert.IsType<DateTime>(result.CreatedAt);
+
+            //IsType kasutada RoomNumber, Location ja CreatedAt
+        }
+
+        [Fact]
+        public async Task Should_DeleteRelatedImages_WhenDeleteRealEstate()
+        {
+            //Arrange
+            var dto = MockRealEstateData();
+            var createdDto = await Svc<IRealestateServices>().Create(dto);
+            //lisate ankeedi DB ja alles siis lisanduvad pildid ankeedile juurde
+
+            
+            var db = Svc<TARge25ShopContext>();
+            db.FileToDatabases.Add(new FileToDatabase
+            {
+                Id = Guid.NewGuid(),
+                RealEstateId = createdDto.Id,
+                ImageTitle = "kitchen.jpg",
+                ImageData = new byte[] { 0x01, 0x02, 0x03 },
+            });
+            db.FileToDatabases.Add(new FileToDatabase
+            {
+                Id = Guid.NewGuid(),
+                RealEstateId = createdDto.Id,
+                ImageTitle = "livingroom.jpg",
+                ImageData = new byte[] { 0x01, 0x02, 0x03 },
+            });
+            await db.SaveChangesAsync();
+            //Act
+            //kutsume ankeedi koos piltidega ära
+            await Svc<IRealestateServices>().Delete((Guid)createdDto.Id);
+
+            //Assert kontrollib, kas see on ära kustutatud
+            var leftovers = await db.FileToDatabases
+                .Where(x => x.RealEstateId == (Guid)createdDto.Id)
+                .ToListAsync();
+
+            Assert.Empty(leftovers);
+        }
+
+        [Theory]
+        [InlineData(55.3, 2, "Tallinn", "Appartment")]
+        [InlineData(120.0, 4, "Tartu", "House")]
+        public async Task Should_CreateRealEstate_WithProvidedValues(double area, int roomNumber, string location, string buildingType)
+        {
+            var dto = new RealestateDto
+            {
+                Area = area,
+                RoomNumber = roomNumber,
+                Location = location,
+                BuildingType = buildingType,
+            };
+
+            var result = await Svc<IRealestateServices>().Create(dto);
+
+            Assert.NotNull(result);
+            Assert.Equal(area, result.Area);
+            Assert.Equal(roomNumber, result.RoomNumber);
+            Assert.Equal(buildingType, result.BuildingType);
+            Assert.InRange(result.RoomNumber, 1, 20);
+        }
+
+
         private RealestateDto MockRealEstateData()
         {
             return new RealestateDto
@@ -130,7 +223,7 @@ namespace TARge25Shop.RealEstateTest
             {
                 Area = null,
                 Location = null,
-                RoomNumber = 0,
+                RoomNumber = null,
                 BuildingType = null,
                 CreatedAt = DateTime.Now,
                 ModifiedAt = DateTime.Now,
