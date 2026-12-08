@@ -62,6 +62,9 @@ namespace TARge25Shop
                 googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
             });
 
+            //Lisasin Service failid konteinerisse
+            builder.Services.AddScoped<ILibraryServices, LibraryServices>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
