@@ -1,0 +1,38 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace TARge25Shop.Core.Dto
+{
+    public class LibraryDto
+    {
+        public class Book
+        {
+            public Guid Id { get; set; }
+            public string Title { get; set; }
+            public string Author { get; set; }
+            public int PublishingYear { get; set; }
+            public bool IsAvaliable { get; set; }
+            public List<Loan> Loans { get; set; } = new List<Loan>();
+
+        }
+
+        public class Loan
+        {
+            public Guid Id { get; set; }
+            public string BookId { get; set; }
+            public string ReaderId { get; set; }
+            public int LoanDate { get; set; }
+            public int? ReturnDate { get; set; }
+
+        }
+
+        public class Reader
+        {
+            public Guid Id { get; set; }
+            public string FullName { get; set; }
+            public string Email { get; set; }
+            public List<Loan> Loans { get; set; } = new List<Loan>();
+        }
+    }
+}
