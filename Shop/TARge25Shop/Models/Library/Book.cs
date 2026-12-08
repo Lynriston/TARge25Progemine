@@ -7,6 +7,7 @@
         public string Author { get; set; }
         public int PublishingYear { get; set; }
         public bool IsAvaliable { get; set; }
+        public ICollection<Loan> Loans { get; set; } = new List<Loan>();
 
     }
 }

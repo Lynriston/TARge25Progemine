@@ -7,5 +7,6 @@
         public string ReaderId { get; set; }
         public int LoanDate { get; set; }
         public int? ReturnDate { get; set; }
+        
     }
 }
