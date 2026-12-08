@@ -26,8 +26,8 @@ namespace TARge25Shop.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var result = _context.Library
-                .Select(x => new Book
+            var result = _context.Book
+                .Select(x => new Models.Library.Book
                 {
                     Id = x.Id,
                     Title = x.Title,

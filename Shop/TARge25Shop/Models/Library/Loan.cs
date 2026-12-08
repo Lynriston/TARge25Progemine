@@ -5,8 +5,8 @@
         public Guid Id { get; set; }
         public string BookId { get; set; }
         public string ReaderId { get; set; }
-        public int LoanDate { get; set; }
-        public int? ReturnDate { get; set; }
+        public DateTime LoanDate { get; set; }
+        public DateTime? ReturnDate { get; set; }
         
     }
 }
