@@ -21,7 +21,7 @@ namespace TARge25Shop.Data
         //public DbSet<IdentityUser> ApplicationUsers { get; set; }
 
         //Seon Domain klassiga Library
-        
+        public DbSet<Library> Library { get; set; }
 
     }
 }

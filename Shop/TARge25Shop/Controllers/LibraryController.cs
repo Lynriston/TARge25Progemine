@@ -5,6 +5,7 @@ using TARge25Shop.Core.Domain;
 using TARge25Shop.Core.Dto;
 using TARge25Shop.Core.ServiceInterface;
 using TARge25Shop.Data;
+using TARge25Shop.Models.Library;
 
 namespace TARge25Shop.Controllers
 {
@@ -23,9 +24,19 @@ namespace TARge25Shop.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var result = _context.Library
+                .Select(x => new Book
+                {
+                    Id = x.Id,
+                    Title = x.Title,
+                    Author = x.Author,
+                    PublishingYear = x.PublishingYear,
+                    IsAvaliable = x.IsAvaliable,
+                });
+
+            return View(result);
         }
     }
 }
