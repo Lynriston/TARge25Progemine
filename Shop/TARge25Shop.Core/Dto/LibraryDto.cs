@@ -13,7 +13,7 @@ namespace TARge25Shop.Core.Dto
             public string Author { get; set; }
             public int PublishingYear { get; set; }
             public bool IsAvaliable { get; set; } = true;
-            public List<Loan> Loans { get; set; } = new List<Loan>();
+            public ICollection<Loan> Loans { get; set; } = new List<Loan>();
 
         }
 
@@ -32,7 +32,7 @@ namespace TARge25Shop.Core.Dto
             public Guid Id { get; set; }
             public string FullName { get; set; }
             public string Email { get; set; }
-            public List<Loan> Loans { get; set; } = new List<Loan>();
+            public ICollection<Loan> Loans { get; set; } = new List<Loan>();
         }
     }
 }

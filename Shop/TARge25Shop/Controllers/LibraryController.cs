@@ -6,6 +6,8 @@ using TARge25Shop.Core.Dto;
 using TARge25Shop.Core.ServiceInterface;
 using TARge25Shop.Data;
 using TARge25Shop.Models.Library;
+using TARge25Shop.Models.Spaceship;
+using static System.Net.Mime.MediaTypeNames;
 using static TARge25Shop.Core.Dto.LibraryDto;
 
 namespace TARge25Shop.Controllers
@@ -111,6 +113,59 @@ namespace TARge25Shop.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        
+        [HttpGet]
+        public async Task<IActionResult> DeleteBook(Guid id)
+        {
+            var book = await _libraryServices.DetailAsync(id);
+
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new DeleteBookViewModel();
+
+            vm.Id = book.Id;
+            vm.Author = book.Author;
+            vm.PublishingYear = book.PublishingYear;
+            vm.IsAvaliable = book.IsAvaliable;
+
+            return View(vm);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmation(Guid id)
+        {
+            var book = await _libraryServices.DeleteBook(id);
+
+            if (book == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        //Teha Detaili vaate meetod
+        public async Task<IActionResult> BookDetails(Guid id)
+        {
+            var book = await _libraryServices.BookDetails(id);
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new BookDetailViewModel();
+
+            vm.Id = book.Id;
+            vm.Title = book.Title;
+            vm.Author = book.Author;
+            vm.PublishingYear = book.PublishingYear;
+            vm.IsAvaliable = book.IsAvaliable;
+            vm.Loans = book.Loans;
+
+            return View(vm);
+        }
     }
 }

@@ -11,5 +11,7 @@ namespace TARge25Shop.Core.ServiceInterface
         Task<Book> AddBook(LibraryDto.Book dto);
         Task<Book> UpdateBook(LibraryDto.Book dto);
         Task<Book> DetailAsync(Guid id);
+        Task<Book> DeleteBook(Guid id);
+        Task<Book> BookDetails(Guid id);
     }
 }
