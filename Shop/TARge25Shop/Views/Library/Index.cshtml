@@ -1,5 +1,47 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<TARge25Shop.Models.Library.BookViewModel>
+
+<div>
+    <a asp-action="AddBook" asp-controller="library"
+       type="submit"
+       class="btn btn-outline-primary"
+       style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem;">Add</a>
+</div>
+
 @{
+    short rowNumber = 1;
 }
+
+<div class="h1">
+    Books
+</div>
+<form method="get">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Nr</th>
+                <th scope="col">Title</th>
+                <th scope="col">Author</th>
+                <th scope="col">Publishing Year</th>
+                <th scope="col">Avaliability</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+                {
+                    <tr>
+                        <td>@rowNumber</td>
+                        <td>@book.Title</td>
+                        <td>@book.Author</td>
+                        <td>@book.PublishingYear</td>
+                        <td>@book.IsAvaliable</td>
+                        <td>
+                            <a asp-action="details" asp-controller="book" asp-route-id="@book.Id" class="btn btn-info btn-sm">Details</a>
+                            <a asp-action="update" asp-controller="book" asp-route-id="@book.Id" class="btn btn-info btn-sm">Update</a>
+                            <a asp-action="delete" asp-controller="book" asp-route-id="@book.Id" class="btn btn-info btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    rowNumber += 1;
+                }
+            </tbody>
+    </table>
+</form>

@@ -27,7 +27,7 @@ namespace TARge25Shop.Controllers
         public async Task<IActionResult> Index()
         {
             var result = _context.Book
-                .Select(x => new Models.Library.Book
+                .Select(x => new BookViewModel
                 {
                     Id = x.Id,
                     Title = x.Title,
@@ -37,6 +37,14 @@ namespace TARge25Shop.Controllers
                 });
 
             return View(result);
+        }
+
+        [HttpGet]
+        public IActionResult AddBook()
+        {
+            AddBookViewModel result = new();
+
+            return View("AddUpdate", result);
         }
     }
 }
