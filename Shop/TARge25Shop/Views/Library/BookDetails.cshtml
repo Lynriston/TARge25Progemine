@@ -1,0 +1,28 @@
+﻿@model TARge25Shop.Models.Library.BookDetailViewModel;
+
+<div class="container mt-4">
+    <h4>Book Details</h4>
+    <hr />
+    <div class="card shadow-sm p-4 mb-4 .bg-light.bg-gradient">
+        <dl class="row mb-0">
+            <dt class="col-sm-2 text-truncate">@Html.DisplayNameFor(model => model.Id)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.Id)</dd>
+
+            <dt class="col-sm-2 text-truncate">@Html.DisplayNameFor(model => model.Title)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.Title)</dd>
+
+            <dt class="col-sm-2 text-truncate">@Html.DisplayNameFor(model => model.Author)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.Author)</dd>
+
+            <dt class="col-sm-2 text-truncate">@Html.DisplayNameFor(model => model.PublishingYear)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.PublishingYear)</dd>
+
+            <dt class="col-sm-2 text-truncate">@Html.DisplayNameFor(model => model.IsAvaliable)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.IsAvaliable)</dd>
+
+            <dt class="col-sm-2 text-truncate">@Html.DisplayNameFor(model => model.Loans)</dt>
+            <dd class="col-sm-10">@Html.DisplayFor(model => model.Loans)</dd>
+        </dl>
+    </div>
+    <a asp-action="Index" asp-controller="Library" class="btn btn-outline-success">Back to List</a>
+</div>

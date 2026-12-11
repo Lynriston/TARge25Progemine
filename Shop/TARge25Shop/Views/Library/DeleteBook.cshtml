@@ -1,0 +1,54 @@
+﻿@model TARge25Shop.Models.Library.DeleteBookViewModel;
+
+<h1>Delete</h1>
+
+<div>
+    <h4>Book</h4>
+    <hr />
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Id" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Id)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Title" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Title)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Author" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Author)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="PublishingYear" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.PublishingYear)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="IsAvaliable" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.IsAvaliable)
+        </div>
+    </dl>
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="IsAvaliable" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.IsAvaliable)
+        </div>
+    </dl>
+
+    <form asp-action="DeleteConfirmation">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" asp-controller="library" class="btn btn-success">Back</a>
+    </form>
+</div>
