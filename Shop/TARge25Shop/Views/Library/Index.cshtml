@@ -35,9 +35,9 @@
                         <td>@book.PublishingYear</td>
                         <td>@book.IsAvaliable</td>
                         <td>
-                            <a asp-action="details" asp-controller="book" asp-route-id="@book.Id" class="btn btn-info btn-sm">Details</a>
-                            <a asp-action="update" asp-controller="book" asp-route-id="@book.Id" class="btn btn-info btn-sm">Update</a>
-                            <a asp-action="delete" asp-controller="book" asp-route-id="@book.Id" class="btn btn-info btn-sm">Delete</a>
+                            <a asp-action="details" asp-controller="library" asp-route-id="@book.Id" class="btn btn-info btn-sm">Details</a>
+                            <a asp-action="UpdateBook" asp-controller="library" asp-route-id="@book.Id" class="btn btn-info btn-sm">Update</a>
+                            <a asp-action="delete" asp-controller="library" asp-route-id="@book.Id" class="btn btn-info btn-sm">Delete</a>
                         </td>
                     </tr>
                     rowNumber += 1;

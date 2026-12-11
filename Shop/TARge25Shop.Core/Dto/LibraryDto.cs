@@ -12,7 +12,7 @@ namespace TARge25Shop.Core.Dto
             public string Title { get; set; } 
             public string Author { get; set; }
             public int PublishingYear { get; set; }
-            public bool IsAvaliable { get; set; }
+            public bool IsAvaliable { get; set; } = true;
             public List<Loan> Loans { get; set; } = new List<Loan>();
 
         }

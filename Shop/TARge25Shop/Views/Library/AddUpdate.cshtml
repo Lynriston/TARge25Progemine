@@ -1,0 +1,55 @@
+﻿@model TARge25Shop.Models.Library.AddUpdateBookViewModel;
+
+@if (Model.Id != Guid.Empty)
+{
+    <h1>
+        Update
+    </h1>
+}
+else
+{
+    <h1>
+        Create
+    </h1>
+}
+
+<form method="post" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    
+    <div class="form-group row">
+        <label asp-for="Title" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10 p-2">
+            <input asp-for="Title" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="Author" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10 p-2">
+            <input asp-for="Author" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="PublishingYear" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10 p-2">
+            <input asp-for="PublishingYear" class="form-control" />
+        </div>
+    </div>
+    
+    <div class="form-group row">
+        <label asp-for="IsAvaliable" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10 p-2">
+            <input asp-for="IsAvaliable" class="form-check-input" />
+        </div>
+    </div>
+
+    @if (Model.Id != Guid.Empty)
+    {
+        <input asp-action="UpdateBook" asp-controller="library" type="submit" class="btn btn-outline-success" value="Update" />
+    }
+    else
+    {
+        <input asp-action="AddBook" asp-controller="library" type="submit" class="btn btn-outline-success" value="Add" />
+    }
+</form>

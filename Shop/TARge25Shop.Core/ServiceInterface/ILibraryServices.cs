@@ -6,8 +6,10 @@ using TARge25Shop.Core.Dto;
 
 namespace TARge25Shop.Core.ServiceInterface
 {
-    public class ILibraryServices
+    public interface ILibraryServices
     {
-        //Task<Book> AddBook(LibraryDto dto);
+        Task<Book> AddBook(LibraryDto.Book dto);
+        Task<Book> UpdateBook(LibraryDto.Book dto);
+        Task<Book> DetailAsync(Guid id);
     }
 }

@@ -7,7 +7,6 @@
         public string Author { get; set; } = string.Empty;
         public int PublishingYear { get; set; }
         public bool IsAvaliable { get; set; }
-        public List<Loan> Loans { get; set; } = new List<Loan>();
 
     }
 }

@@ -6,6 +6,7 @@ using TARge25Shop.Core.Dto;
 using TARge25Shop.Core.ServiceInterface;
 using TARge25Shop.Data;
 using TARge25Shop.Models.Library;
+using static TARge25Shop.Core.Dto.LibraryDto;
 
 namespace TARge25Shop.Controllers
 {
@@ -42,9 +43,74 @@ namespace TARge25Shop.Controllers
         [HttpGet]
         public IActionResult AddBook()
         {
-            AddBookViewModel result = new();
+            AddUpdateBookViewModel result = new();
 
             return View("AddUpdate", result);
         }
+        [HttpPost]
+        public async Task<IActionResult> AddBook(AddUpdateBookViewModel vm)
+        {
+            var dto = new LibraryDto.Book
+            {
+                Id = vm.Id,
+                Title = vm.Title,
+                Author = vm.Author,
+                PublishingYear = vm.PublishingYear,
+                IsAvaliable = vm.IsAvaliable,
+            };
+
+            var result = await _libraryServices.AddBook(dto);
+
+            if (result == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateBook(Guid id)
+        {
+            var book = await _libraryServices.DetailAsync(id);
+
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new AddUpdateBookViewModel();
+
+            vm.Id = book.Id;
+            vm.Title = book.Title;
+            vm.Author = book.Author;
+            vm.PublishingYear = book.PublishingYear;
+            vm.IsAvaliable = book.IsAvaliable;
+
+            return View("AddUpdate", vm);
+        }
+        [HttpPost]
+        public async Task<IActionResult> UpdateBook(AddUpdateBookViewModel vm)
+        {
+            var dto = new LibraryDto.Book()
+            {
+                Id = vm.Id,
+                Title = vm.Title,
+                Author = vm.Author,
+                PublishingYear = vm.PublishingYear,
+                IsAvaliable = vm.IsAvaliable,
+            };
+
+            var result = await _libraryServices.UpdateBook(dto);
+
+            if (result == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        
     }
 }
