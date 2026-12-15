@@ -76,6 +76,31 @@ namespace TARge25Shop.LibraryTests
             Assert.NotEqual(result[0].Title, "„Veebirakendused");
         }
 
+        //X4
+        [Fact]
+        public async Task Should_ReturnLoanById_WhenReturnDateIsNull()
+        {
+            LibraryDto.Book bookB = MockActiveBookB();
+            LibraryDto.Reader readerA = MockActiveReaderA();
+            LibraryDto.Loan loan = MockActiveLoanWithNullReturnDate();
+
+            var activeBook = await Svc<ILibraryServices>().AddBook(bookB);
+            var activeReader = await Svc<ILibraryServices>().AddReader(readerA);
+            var activeLoan = await Svc<ILibraryServices>().AddLoan(loan);
+
+            LibraryDto.Loan returnLoan = new()
+            {
+                ReturnDate = null
+            };
+
+            var result = await Svc<ILibraryServices>().ReturnLoanAsync(returnLoan);
+
+            Assert.Null(returnLoan.ReturnDate);
+            Assert.Equal(returnLoan.Id, activeLoan.Id);
+            Assert.Equal(returnLoan.BookId, activeLoan.BookId);
+            Assert.Equal(returnLoan.ReaderId, activeLoan.ReaderId);
+        }
+
         //Testandmed
         private LibraryDto.Book MockBookDataA()
         {
@@ -111,6 +136,38 @@ namespace TARge25Shop.LibraryTests
             {
                 FullName = "Kati Kask",
                 Email = "kati.kask@example.test"
+            };
+        }
+
+        private LibraryDto.Reader MockActiveReaderA()
+        {
+            return new LibraryDto.Reader
+            {
+                Id = Guid.Parse("eeddb4ed - 608d - 45ee - aaaa - a0ff8385e187"),
+                FullName = "Kati Kask",
+                Email = "kati.kask@example.test"
+            };
+        }
+
+        private LibraryDto.Book MockActiveBookB()
+        {
+            return new LibraryDto.Book
+            {
+                Id = Guid.Parse("bcd6cf4d-33aa-47f9-9ecf-c0977ea4036f"),
+                Title = "Andmebaasi alused",
+                Author = "Jaan Kask",
+                PublishingYear = 2010
+            };
+        }
+
+        private LibraryDto.Loan MockActiveLoanWithNullReturnDate()
+        {
+            return new LibraryDto.Loan
+            {
+                BookId = Guid.Parse("bcd6cf4d-33aa-47f9-9ecf-c0977ea4036f"),
+                ReaderId = Guid.Parse("eeddb4ed - 608d - 45ee - aaaa - a0ff8385e187"),
+                ReturnDate = null
+
             };
         }
     }
