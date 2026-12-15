@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TARge25Shop.Core.Dto;
 using TARge25Shop.Core.ServiceInterface;
@@ -8,6 +9,8 @@ using TARge25Shop.Models.Spaceship;
 
 namespace TARge25Shop.Controllers
 {
+    //paneme piirangu, et ainult peale sisse logimist saab ligiääsu
+    [Authorize]
     public class SpaceshipController : Controller
     {
         private readonly ISpaceshipServices _spaceshipServices;

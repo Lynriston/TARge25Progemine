@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TARge25Shop.ApplicationServices.Services;
 using TARge25Shop.Core.Dto;
@@ -8,6 +9,7 @@ using TARge25Shop.Models.CockTail;
 
 namespace TARge25Shop.Controllers
 {
+    [Authorize]
     public class CockTailController : Controller
     {
         private readonly ICockTailServices _cockTailServices;

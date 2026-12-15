@@ -4,9 +4,11 @@ using TARge25Shop.Models.ChuckNorris;
 using TARge25Shop.Core.Dto;
 using Microsoft.EntityFrameworkCore;
 using TARge25Shop.Data;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TARge25Shop.Controllers
 {
+    [Authorize]
     public class ChuckNorrisController : Controller
     {
         private readonly IChuckNorrisServices _chuckNorrisServices;
