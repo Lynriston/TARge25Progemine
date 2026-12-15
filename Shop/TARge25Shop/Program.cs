@@ -4,10 +4,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using TARge25Shop.ApplicationServices.Services;
-using TARge25Shop.Controllers.Hubs;
 using TARge25Shop.Core.Domain;
 using TARge25Shop.Core.ServiceInterface;
 using TARge25Shop.Data;
+using TARge25Shop.Hubs;
 
 namespace TARge25Shop
 {
