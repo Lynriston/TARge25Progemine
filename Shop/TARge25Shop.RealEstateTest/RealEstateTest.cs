@@ -6,7 +6,7 @@ using TARge25Shop.Core.ServiceInterface;
 using TARge25Shop.Data;
 using TARge25Shop.Data.Migrations;
 
-namespace TARge25Shop.RealEstateTest
+namespace TARge25Shop.LibraryTests
 {
     public class RealEstateTest : TestBase
     {
@@ -18,7 +18,7 @@ namespace TARge25Shop.RealEstateTest
             RealestateDto dto = MockRealEstateData();
 
             // Act
-            var result = await Svc<IRealestateServices>().Create(dto);
+            var result = await Svc<ILibraryServices>().Create(dto);
 
             // Assert
             Assert.NotNull(result);
@@ -33,7 +33,7 @@ namespace TARge25Shop.RealEstateTest
             Guid InvalidId = Guid.Parse("00000000-0000-0000-0000-000000000666");
 
             //Act
-            var result = await Svc<IRealestateServices>().DetailAsync(InvalidId);
+            var result = await Svc<ILibraryServices>().DetailAsync(InvalidId);
 
             //Assert
             Assert.Null(result);
@@ -45,8 +45,8 @@ namespace TARge25Shop.RealEstateTest
             //Arrange
             RealestateDto dto = MockRealEstateDataWithGuid();
             //Act
-            var createDto = await Svc<IRealestateServices>().Create(dto);
-            var result = await Svc<IRealestateServices>().DetailAsync((Guid)createDto.Id);
+            var createDto = await Svc<ILibraryServices>().Create(dto);
+            var result = await Svc<ILibraryServices>().DetailAsync((Guid)createDto.Id);
             //Assert
             Assert.NotNull(result);
             Assert.Equal(createDto.Id, result.Id);
@@ -60,9 +60,9 @@ namespace TARge25Shop.RealEstateTest
             RealestateDto dto = MockRealEstateDataWithGuid();
 
             //Act
-            var createdDto = await Svc<IRealestateServices>().Create(dto);
-            var deletedDto = await Svc<IRealestateServices>().Delete((Guid)createdDto.Id);
-            var result = await Svc<IRealestateServices>().DetailAsync((Guid)createdDto.Id);
+            var createdDto = await Svc<ILibraryServices>().Create(dto);
+            var deletedDto = await Svc<ILibraryServices>().Delete((Guid)createdDto.Id);
+            var result = await Svc<ILibraryServices>().DetailAsync((Guid)createdDto.Id);
 
             //Assert
             Assert.Null(result);
@@ -78,10 +78,10 @@ namespace TARge25Shop.RealEstateTest
             RealestateDto dto = MockRealEstateDataWithGuid();
             RealestateDto wrongDto = MockRealEstateDataWithGuid();
             //Act
-            var createdDto = await Svc<IRealestateServices>().Create(dto);
-            var deletedDto = await Svc<IRealestateServices>().Delete((Guid)createdDto.Id);
-            var createWrongDto = await Svc<IRealestateServices>().Create(wrongDto);
-            var result = await Svc<IRealestateServices>().DetailAsync((Guid)createWrongDto.Id);
+            var createdDto = await Svc<ILibraryServices>().Create(dto);
+            var deletedDto = await Svc<ILibraryServices>().Delete((Guid)createdDto.Id);
+            var createWrongDto = await Svc<ILibraryServices>().Create(wrongDto);
+            var result = await Svc<ILibraryServices>().DetailAsync((Guid)createWrongDto.Id);
             //Assert
             Assert.NotNull(result.Id);
             Assert.NotEqual(wrongDto.Id, deletedDto.Id);
@@ -95,7 +95,7 @@ namespace TARge25Shop.RealEstateTest
             RealestateDto dto = MockRealEstateDataWithNULLdata();
 
             //Act 
-            var result = await Svc<IRealestateServices>().Create(dto);
+            var result = await Svc<ILibraryServices>().Create(dto);
 
             //Assert
             Assert.NotNull(result);
@@ -110,7 +110,7 @@ namespace TARge25Shop.RealEstateTest
             //Act
 
             //Assert
-            await Assert.ThrowsAsync<DbUpdateException>( () => Svc<IRealestateServices>().Create(first));
+            await Assert.ThrowsAsync<DbUpdateException>( () => Svc<ILibraryServices>().Create(first));
         }
 
         [Fact]
@@ -120,7 +120,7 @@ namespace TARge25Shop.RealEstateTest
             var dto = MockRealEstateData();
 
             //Act
-            var result = await Svc<IRealestateServices>().Create(dto);
+            var result = await Svc<ILibraryServices>().Create(dto);
 
             //Assert
             Assert.IsType<int>(result.RoomNumber);
@@ -135,7 +135,7 @@ namespace TARge25Shop.RealEstateTest
         {
             //Arrange
             var dto = MockRealEstateData();
-            var createdDto = await Svc<IRealestateServices>().Create(dto);
+            var createdDto = await Svc<ILibraryServices>().Create(dto);
             //lisate ankeedi DB ja alles siis lisanduvad pildid ankeedile juurde
 
             
@@ -157,7 +157,7 @@ namespace TARge25Shop.RealEstateTest
             await db.SaveChangesAsync();
             //Act
             //kutsume ankeedi koos piltidega ära
-            await Svc<IRealestateServices>().Delete((Guid)createdDto.Id);
+            await Svc<ILibraryServices>().Delete((Guid)createdDto.Id);
 
             //Assert kontrollib, kas see on ära kustutatud
             var leftovers = await db.FileToDatabases
@@ -180,7 +180,7 @@ namespace TARge25Shop.RealEstateTest
                 BuildingType = buildingType,
             };
 
-            var result = await Svc<IRealestateServices>().Create(dto);
+            var result = await Svc<ILibraryServices>().Create(dto);
 
             Assert.NotNull(result);
             Assert.Equal(area, result.Area);
@@ -199,7 +199,7 @@ namespace TARge25Shop.RealEstateTest
 
             if (objectExists)
             {
-                var created = await Svc<IRealestateServices>().Create(
+                var created = await Svc<ILibraryServices>().Create(
                     new RealestateDto
                     {
                         Area = 75.0,
@@ -216,7 +216,7 @@ namespace TARge25Shop.RealEstateTest
             }
 
             //asct
-            var result = await Svc<IRealestateServices>().DetailAsync(id);
+            var result = await Svc<ILibraryServices>().DetailAsync(id);
 
             //Assert
             //if ja else teha

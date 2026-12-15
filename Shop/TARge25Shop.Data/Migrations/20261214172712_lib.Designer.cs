@@ -12,8 +12,8 @@ using TARge25Shop.Data;
 namespace TARge25Shop.Data.Migrations
 {
     [DbContext(typeof(TARge25ShopContext))]
-    [Migration("20261211163900_library")]
-    partial class library
+    [Migration("20261214172712_lib")]
+    partial class lib
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -299,21 +299,13 @@ namespace TARge25Shop.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("BookId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid?>("BookId1")
+                    b.Property<Guid>("BookId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("LoanDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("ReaderId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid?>("ReaderId1")
+                    b.Property<Guid>("ReaderId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("ReturnDate")
@@ -321,9 +313,9 @@ namespace TARge25Shop.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BookId1");
+                    b.HasIndex("BookId");
 
-                    b.HasIndex("ReaderId1");
+                    b.HasIndex("ReaderId");
 
                     b.ToTable("Loan");
                 });
@@ -462,11 +454,15 @@ namespace TARge25Shop.Data.Migrations
                 {
                     b.HasOne("TARge25Shop.Core.Domain.Book", null)
                         .WithMany("Loans")
-                        .HasForeignKey("BookId1");
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("TARge25Shop.Core.Domain.Reader", null)
                         .WithMany("Loans")
-                        .HasForeignKey("ReaderId1");
+                        .HasForeignKey("ReaderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("TARge25Shop.Core.Domain.Book", b =>

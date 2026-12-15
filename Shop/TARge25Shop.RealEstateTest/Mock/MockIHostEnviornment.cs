@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 
-namespace TARge25Shop.RealEstateTest.Mock
+namespace TARge25Shop.LibraryTests.Mock
 {
     public class MockIHostEnviornment : IHostEnvironment
     {

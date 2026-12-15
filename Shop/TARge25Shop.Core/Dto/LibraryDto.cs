@@ -12,7 +12,7 @@ namespace TARge25Shop.Core.Dto
             public string Title { get; set; } 
             public string Author { get; set; }
             public int PublishingYear { get; set; }
-            public bool IsAvaliable { get; set; } = true;
+            public bool? IsAvaliable { get; set; } = true;
             public ICollection<Loan> Loans { get; set; } = new List<Loan>();
 
         }
@@ -22,8 +22,8 @@ namespace TARge25Shop.Core.Dto
             public Guid Id { get; set; }
             public Guid BookId { get; set; }
             public Guid ReaderId { get; set; }
-            public int LoanDate { get; set; }
-            public int? ReturnDate { get; set; }
+            public DateTime LoanDate { get; set; }
+            public DateTime? ReturnDate { get; set; }
 
         }
 

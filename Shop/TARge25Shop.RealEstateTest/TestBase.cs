@@ -4,11 +4,11 @@ using TARge25Shop.ApplicationServices.Services;
 using TARge25Shop.Data;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
-using TARge25Shop.RealEstateTest.Macros;
+using TARge25Shop.LibraryTests.Macros;
 using Microsoft.Extensions.Hosting;
-using TARge25Shop.RealEstateTest.Mock;
+using TARge25Shop.LibraryTests.Mock;
 
-namespace TARge25Shop.RealEstateTest
+namespace TARge25Shop.LibraryTests
 {
     public abstract class TestBase
     {

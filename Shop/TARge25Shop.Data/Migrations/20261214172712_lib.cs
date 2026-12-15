@@ -5,7 +5,7 @@
 namespace TARge25Shop.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class doneidk : Migration
+    public partial class lib : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
