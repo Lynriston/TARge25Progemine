@@ -85,6 +85,8 @@ namespace TARge25Shop
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
+            app.UseStatusCodePagesWithReExecute("/Home/StatusCode", "?code={0}");
+
             app.MapHub<ChatHubs>("/chatHub");
 
             app.Run();

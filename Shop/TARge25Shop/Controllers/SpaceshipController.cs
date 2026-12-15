@@ -11,6 +11,8 @@ namespace TARge25Shop.Controllers
 {
     //paneme piirangu, et ainult peale sisse logimist saab ligiääsu
     [Authorize]
+    //Kui soovid teha, et ainult Rolliga isik saab ligipääsu
+    //[Authorize(Roles = "Admin")]
     public class SpaceshipController : Controller
     {
         private readonly ISpaceshipServices _spaceshipServices;
