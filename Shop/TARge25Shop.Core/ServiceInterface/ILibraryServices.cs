@@ -17,9 +17,9 @@ namespace TARge25Shop.Core.ServiceInterface
         Task<Reader> AddReader(LibraryDto.Reader dto);
         Task<Loan> AddLoan(LibraryDto.Loan dto);
         Task<List<LibraryDto.Book>> GetBooksAsync(LibraryDto.Book dto);
-        Task<List<Reader>> SearchReaderAsync(string query);
-        Task<List<Book>> SearchBookAsync(string query);
-        Task<List<Loan>> GetLoanAsync(string title, Guid? id, bool? isReturned);
+        Task<List<LibraryDto.Reader>> SearchReaderAsync(string query);
+        Task<List<LibraryDto.Book>> SearchBookAsync(string query);
+        Task<List<LibraryDto.Loan>> GetLoanAsync(string title, Guid? id, bool? isReturned);
         Task<Loan> ReturnLoanAsync(LibraryDto.Loan dto);
     }
 }
